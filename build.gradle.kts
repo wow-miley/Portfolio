@@ -11,7 +11,9 @@ repositories {
 val fritz2Version = "1.0-RC5"
 
 kotlin {
-    jvm()
+    jvm {
+        withJava()
+    }
     js(IR) {
         browser()
     }.binaries.executable()
@@ -24,6 +26,7 @@ kotlin {
         }
         val jvmMain by getting {
             dependencies {
+                implementation("org.commonmark:commonmark:0.21.0")
             }
         }
         val jsMain by getting {
@@ -32,6 +35,21 @@ kotlin {
             }
         }
     }
+}
+
+val generateBlogPages by tasks.registering(JavaExec::class) {
+    group = "build"
+    description = "Generate static HTML pages for blog posts (SSG)"
+    val jvmCompilation = kotlin.targets.getByName("jvm").compilations.getByName("main")
+    classpath = jvmCompilation.output.allOutputs + jvmCompilation.compileDependencyFiles
+    mainClass.set("codes.miley.generator.BlogGeneratorKt")
+    val jsDistDir = layout.buildDirectory.dir("dist/js/productionExecutable")
+    args = listOf(jsDistDir.get().asFile.absolutePath)
+    dependsOn("jvmJar")
+}
+
+tasks.named("jsBrowserProductionWebpack") {
+    finalizedBy(generateBlogPages)
 }
 
 dependencies {
