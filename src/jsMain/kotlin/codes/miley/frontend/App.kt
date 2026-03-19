@@ -118,7 +118,7 @@ fun main() {
                             updateMetaTags(
                                 title = post.title,
                                 description = post.excerpt,
-                                url = "https://miley.codes/#page=blog&post=${post.id}",
+                                url = "https://miley.codes/blog/${post.id}",
                                 image = "https://miley.codes/blog/${post.id}/demo.gif",
                             )
                             setMetaTag("property", "og:type", "article")
@@ -131,7 +131,7 @@ fun main() {
                         updateMetaTags(
                             title = "Blog | Miley Chandonnet",
                             description = "Native Android Application Engineer",
-                            url = "https://miley.codes/#page=blog",
+                            url = "https://miley.codes/blog",
                             image = "https://miley.codes/blog/dark-factory-needs-windows/demo.gif",
                         )
                         setMetaTag("property", "og:type", "website")
